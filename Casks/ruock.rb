@@ -1,6 +1,6 @@
 cask "ruock" do
   version "1.0.0"
-  sha256 :no_check
+  sha256 "9691637689ae49938e2292848028bbe109f36caf76c5ee7c7a190fe8fa6c9a8a"
 
   url "https://github.com/ded-furby/ruock/releases/download/#{version}/Ruock-#{version}.zip"
   name "Ruock"
