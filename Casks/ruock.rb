@@ -11,7 +11,10 @@ cask "ruock" do
   binary "ruock-cli"
 
   caveats <<~EOS
-    Launch: open -a Ruock
+    Ruock launches automatically after install.
+    Grant the Accessibility permission when macOS asks, then pick a
+    soundpack from the menu bar icon.
+
     CLI: ruock-cli
     Preview sounds: https://ded-furby.github.io/ruock-soundpacks/
   EOS
@@ -19,6 +22,9 @@ cask "ruock" do
   postflight do
     system_command "xattr",
       args: ["-cr", "#{appdir}/Ruock.app"],
+      sudo: false
+    system_command "open",
+      args: ["-a", "#{appdir}/Ruock.app"],
       sudo: false
   end
 end
